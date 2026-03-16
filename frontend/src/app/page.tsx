@@ -7,6 +7,7 @@ import Experience from "@/components/sections/Experience";
 import Projects from "@/components/sections/Projects";
 import TechStack from "@/components/sections/TechStack";
 import Testimonials from "@/components/sections/Testimonials";
+import Certificates from "@/components/sections/Certificates";
 import Resume from "@/components/sections/Resume";
 import Contact from "@/components/sections/Contact";
 import {
@@ -37,6 +38,7 @@ export default async function Home() {
         <Projects projects={projects} />
         <TechStack skills={skills} />
         <Testimonials testimonials={testimonials} />
+        <Certificates />
         <Resume profile={profile} />
         <Contact />
       </main>
