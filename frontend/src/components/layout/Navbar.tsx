@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { FiMenu, FiX } from "react-icons/fi";
@@ -21,12 +21,40 @@ const navItems = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("#hero");
+
+  const handleScroll = useCallback(() => {
+    setScrolled(window.scrollY > 50);
+
+    // Determine active section based on scroll position
+    const sections = navItems.map((item) => item.href.slice(1));
+    let current = "#hero";
+    for (const id of sections) {
+      const el = document.getElementById(id);
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 120) {
+          current = `#${id}`;
+        }
+      }
+    }
+    setActiveSection(current);
+  }, []);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [handleScroll]);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setIsOpen(false);
+    const id = href.slice(1);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <nav
@@ -39,7 +67,7 @@ export default function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
-          <a href="#hero">
+          <a href="#hero" onClick={(e) => handleNavClick(e, "#hero")}>
             <GradientText className="text-xl font-bold font-heading">
               Vidath
             </GradientText>
@@ -50,7 +78,13 @@ export default function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className="px-3 py-2 text-sm text-slate-600 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 rounded-lg hover:bg-indigo-500/5 transition-all"
+                onClick={(e) => handleNavClick(e, item.href)}
+                className={cn(
+                  "px-3 py-2 text-sm rounded-lg transition-all duration-200",
+                  activeSection === item.href
+                    ? "text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 font-medium"
+                    : "text-slate-600 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 hover:bg-indigo-500/5"
+                )}
               >
                 {item.label}
               </a>
@@ -86,8 +120,13 @@ export default function Navbar() {
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className="block px-3 py-2 text-sm text-slate-600 dark:text-slate-400 hover:text-indigo-500 rounded-lg hover:bg-indigo-500/5 transition-all"
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={cn(
+                    "block px-3 py-2 text-sm rounded-lg transition-all",
+                    activeSection === item.href
+                      ? "text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 font-medium"
+                      : "text-slate-600 dark:text-slate-400 hover:text-indigo-500 hover:bg-indigo-500/5"
+                  )}
                 >
                   {item.label}
                 </a>

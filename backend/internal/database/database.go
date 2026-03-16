@@ -4,7 +4,7 @@ import (
 	"log"
 
 	"github.com/Vidath-02/Personal-Portfolio/backend/internal/models"
-	"gorm.io/driver/sqlite"
+	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
 )
 
