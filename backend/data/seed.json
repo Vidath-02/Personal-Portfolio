@@ -1,0 +1,149 @@
+{
+  "profile": {
+    "name": "Vidath Kumarasiri",
+    "title": "Software Engineer",
+    "location": "Kadawatha, Sri Lanka",
+    "email": "vidathkumarasiri02@gmail.com",
+    "phone": "+94764662639",
+    "bio": "Dynamic Software Engineer with hands-on experience in an Agile environment developing large-scale applications using GoLang and Spring Boot. Passionate about building performant systems, test automation, and software quality assurance. Team leader with a track record of delivering successful projects.",
+    "resumeUrl": "",
+    "githubUrl": "https://github.com/vidathkumarasiri",
+    "linkedinUrl": "https://linkedin.com/in/vidathkumarasiri",
+    "avatarUrl": ""
+  },
+  "experience": [
+    {
+      "company": "Pick Me",
+      "role": "Software Engineer Intern",
+      "period": "Aug 2024 - Feb 2025",
+      "description": "Worked in an Agile environment developing and optimizing large-scale ride-hailing platform services.",
+      "highlights": "[\"Led Wallet API re-architecture for improved performance and scalability\",\"Developed a high-performance rate limiter in GoLang\",\"Built Spring Boot application for TiDB migration and performance testing\",\"Resolved critical Finance Portal bugs\",\"Developed Appium-based automation for competitor price scraping\",\"Used Jira for Agile development and team collaboration\"]",
+      "sortOrder": 1
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Westminster",
+      "degree": "BEng Software Engineering",
+      "period": "Jan 2023 - Present",
+      "sortOrder": 1
+    },
+    {
+      "institution": "Informatics Institute of Technology",
+      "degree": "Foundation Certificate with Distinction",
+      "period": "May 2022 - Dec 2022",
+      "sortOrder": 2
+    },
+    {
+      "institution": "ESOFT Metro Campus",
+      "degree": "Level 3 Diploma in Management",
+      "period": "Jul 2024 - Dec 2024",
+      "sortOrder": 3
+    }
+  ],
+  "projects": [
+    {
+      "title": "Smart Agriculture System",
+      "description": "An IoT-based smart agriculture monitoring and management system with machine learning predictions for crop health and yield optimization.",
+      "techStack": "[\"IoT\",\"Python ML\",\"React.js\",\"Docker\"]",
+      "category": "iot",
+      "githubUrl": "",
+      "liveUrl": "",
+      "imageUrl": "",
+      "featured": true,
+      "role": "Team Lead & Back End Developer",
+      "period": "Dec 2024 - Present",
+      "sortOrder": 1
+    },
+    {
+      "title": "Yield Pro",
+      "description": "A comprehensive crop yield prediction and management platform using machine learning for accurate agricultural forecasting.",
+      "techStack": "[\"Python Flask\",\"React\",\"Docker\",\"PostgreSQL\"]",
+      "category": "web",
+      "githubUrl": "",
+      "liveUrl": "",
+      "imageUrl": "",
+      "featured": true,
+      "role": "Team Leader & Back End Developer",
+      "period": "Sep 2023 - April 2024",
+      "sortOrder": 2
+    },
+    {
+      "title": "Flix Nest Movies",
+      "description": "A movie browsing and discovery web application with dynamic content rendering and responsive design.",
+      "techStack": "[\"HTML\",\"CSS\",\"JavaScript\",\"Java\"]",
+      "category": "web",
+      "githubUrl": "",
+      "liveUrl": "",
+      "imageUrl": "",
+      "featured": false,
+      "role": "Team Leader & Full Stack Developer",
+      "period": "May 2023 - July 2023",
+      "sortOrder": 3
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "sortOrder": 1,
+      "skills": [
+        { "name": "GoLang", "level": 80, "sortOrder": 1 },
+        { "name": "Python", "level": 85, "sortOrder": 2 },
+        { "name": "Java", "level": 80, "sortOrder": 3 },
+        { "name": "JavaScript", "level": 75, "sortOrder": 4 },
+        { "name": "HTML/CSS", "level": 85, "sortOrder": 5 }
+      ]
+    },
+    {
+      "name": "Frameworks",
+      "sortOrder": 2,
+      "skills": [
+        { "name": "Spring Boot", "level": 80, "sortOrder": 1 },
+        { "name": "React", "level": 75, "sortOrder": 2 },
+        { "name": "Flask", "level": 70, "sortOrder": 3 },
+        { "name": "TestNG", "level": 75, "sortOrder": 4 },
+        { "name": "Selenium", "level": 75, "sortOrder": 5 },
+        { "name": "JUnit", "level": 70, "sortOrder": 6 }
+      ]
+    },
+    {
+      "name": "Tools & Platforms",
+      "sortOrder": 3,
+      "skills": [
+        { "name": "Docker", "level": 70, "sortOrder": 1 },
+        { "name": "Git/GitHub", "level": 85, "sortOrder": 2 },
+        { "name": "Jira", "level": 80, "sortOrder": 3 },
+        { "name": "Postman", "level": 80, "sortOrder": 4 },
+        { "name": "JMeter", "level": 70, "sortOrder": 5 }
+      ]
+    },
+    {
+      "name": "Testing & QA",
+      "sortOrder": 4,
+      "skills": [
+        { "name": "Test Automation", "level": 80, "sortOrder": 1 },
+        { "name": "Appium", "level": 70, "sortOrder": 2 },
+        { "name": "Performance Testing", "level": 75, "sortOrder": 3 },
+        { "name": "Agile/Scrum", "level": 80, "sortOrder": 4 }
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Isuru Dewasurendra",
+      "role": "Associate Architect",
+      "company": "Pick Me",
+      "content": "Vidath consistently demonstrated strong technical skills and a proactive approach during his internship. His work on the Wallet API re-architecture and rate limiter implementation showed remarkable initiative for an intern.",
+      "avatarUrl": "",
+      "sortOrder": 1
+    },
+    {
+      "name": "Nimsara Binowan Perera",
+      "role": "Software Engineer",
+      "company": "LOIT Rajagiriya",
+      "content": "An excellent team player with strong problem-solving abilities. Vidath's dedication to quality and his ability to quickly adapt to new technologies make him a valuable addition to any development team.",
+      "avatarUrl": "",
+      "sortOrder": 2
+    }
+  ]
+}
