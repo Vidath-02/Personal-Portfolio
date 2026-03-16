@@ -1,4 +1,11 @@
 import type { Profile, Project, ExperienceData, SkillCategory, Testimonial, BlogPost, ContactForm } from "@/types";
+import {
+  fallbackProfile,
+  fallbackProjects,
+  fallbackExperience,
+  fallbackSkills,
+  fallbackTestimonials,
+} from "./fallback-data";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api";
 
@@ -23,23 +30,23 @@ async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T |
 }
 
 export async function fetchProfile(): Promise<Profile | null> {
-  return fetchApi<Profile>("/profile");
+  return (await fetchApi<Profile>("/profile")) || fallbackProfile;
 }
 
 export async function fetchProjects(): Promise<Project[]> {
-  return (await fetchApi<Project[]>("/projects")) || [];
+  return (await fetchApi<Project[]>("/projects")) || fallbackProjects;
 }
 
 export async function fetchExperience(): Promise<ExperienceData> {
-  return (await fetchApi<ExperienceData>("/experience")) || { experience: [], education: [] };
+  return (await fetchApi<ExperienceData>("/experience")) || fallbackExperience;
 }
 
 export async function fetchSkills(): Promise<SkillCategory[]> {
-  return (await fetchApi<SkillCategory[]>("/skills")) || [];
+  return (await fetchApi<SkillCategory[]>("/skills")) || fallbackSkills;
 }
 
 export async function fetchTestimonials(): Promise<Testimonial[]> {
-  return (await fetchApi<Testimonial[]>("/testimonials")) || [];
+  return (await fetchApi<Testimonial[]>("/testimonials")) || fallbackTestimonials;
 }
 
 export async function fetchBlogPosts(): Promise<BlogPost[]> {

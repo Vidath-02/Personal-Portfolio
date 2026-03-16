@@ -1,14 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { profile } from "@/data/profile";
-import GlitchText from "@/components/ui/GlitchText";
+import type { Profile } from "@/types";
+import GradientText from "@/components/ui/GradientText";
+import Button from "@/components/ui/Button";
+import FloatingShape from "@/components/ui/FloatingShape";
 import { FiDownload, FiFileText } from "react-icons/fi";
 
-export default function Resume() {
+interface ResumeProps {
+  profile: Profile | null;
+}
+
+export default function Resume({ profile }: ResumeProps) {
+  if (!profile?.resumeUrl) return null;
+
   return (
-    <section id="resume" className="py-20 px-4 sm:px-6">
-      <div className="max-w-4xl mx-auto text-center">
+    <section id="resume" className="py-20 px-4 sm:px-6 relative overflow-hidden">
+      <FloatingShape color="violet" size="md" className="-left-32 top-0 opacity-20" />
+      <FloatingShape color="cyan" size="sm" className="-right-16 bottom-0 opacity-20" />
+
+      <div className="max-w-4xl mx-auto text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -16,42 +27,25 @@ export default function Resume() {
           transition={{ duration: 0.5 }}
           className="space-y-6"
         >
-          <GlitchText
-            text="Download Resume"
-            as="h2"
-            className="text-2xl md:text-3xl text-matrix-green"
-          />
+          <GradientText as="h2" className="text-3xl md:text-4xl font-bold font-heading">
+            Download Resume
+          </GradientText>
 
-          <p className="text-comment-gray font-mono text-sm max-w-md mx-auto">
+          <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto">
             Get a comprehensive overview of my experience, skills, and
             qualifications.
           </p>
 
-          <div className="flex items-center justify-center gap-4">
-            <a
-              href={profile.resumeUrl}
-              download
-              className="group flex items-center gap-3 px-6 py-3 rounded-lg border border-matrix-green bg-matrix-green/10 font-mono text-sm text-matrix-green hover:bg-matrix-green/20 transition-all"
-            >
-              <FiDownload
-                size={18}
-                className="group-hover:animate-bounce"
-              />
-              <span>
-                <span className="text-accent-cyan">$</span> download
-                resume.pdf
-              </span>
-            </a>
+          <div className="flex items-center justify-center gap-4 pt-2">
+            <Button variant="primary" href={profile.resumeUrl}>
+              <FiDownload size={18} />
+              Download PDF
+            </Button>
 
-            <a
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 px-6 py-3 rounded-lg border border-border-green font-mono text-sm text-comment-gray hover:text-matrix-green hover:border-matrix-green/30 transition-all"
-            >
+            <Button variant="secondary" href={profile.resumeUrl}>
               <FiFileText size={18} />
-              <span>view online</span>
-            </a>
+              View Online
+            </Button>
           </div>
         </motion.div>
       </div>

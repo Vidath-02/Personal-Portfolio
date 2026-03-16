@@ -9,22 +9,38 @@ import TechStack from "@/components/sections/TechStack";
 import Testimonials from "@/components/sections/Testimonials";
 import Resume from "@/components/sections/Resume";
 import Contact from "@/components/sections/Contact";
+import {
+  fetchProfile,
+  fetchProjects,
+  fetchExperience,
+  fetchSkills,
+  fetchTestimonials,
+} from "@/lib/api";
 
-export default function Home() {
+export default async function Home() {
+  const [profile, projects, experienceData, skills, testimonials] =
+    await Promise.all([
+      fetchProfile(),
+      fetchProjects(),
+      fetchExperience(),
+      fetchSkills(),
+      fetchTestimonials(),
+    ]);
+
   return (
     <>
       <Navbar />
       <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <TechStack />
-        <Testimonials />
-        <Resume />
+        <Hero profile={profile} />
+        <About profile={profile} />
+        <Experience data={experienceData} />
+        <Projects projects={projects} />
+        <TechStack skills={skills} />
+        <Testimonials testimonials={testimonials} />
+        <Resume profile={profile} />
         <Contact />
       </main>
-      <Footer />
+      <Footer profile={profile} />
       <ScrollToTop />
     </>
   );

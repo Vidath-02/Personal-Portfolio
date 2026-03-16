@@ -1,68 +1,86 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { profile } from "@/data/profile";
-import TerminalWindow from "@/components/ui/TerminalWindow";
-import TypingAnimation from "@/components/ui/TypingAnimation";
-import MatrixRain from "@/components/ui/MatrixRain";
+import type { Profile } from "@/types";
+import Button from "@/components/ui/Button";
+import GradientText from "@/components/ui/GradientText";
+import FloatingShape from "@/components/ui/FloatingShape";
 import { FiGithub, FiLinkedin, FiDownload } from "react-icons/fi";
 
-export default function Hero() {
+interface HeroProps {
+  profile: Profile | null;
+}
+
+export default function Hero({ profile }: HeroProps) {
+  const name = profile?.name || "Vidath Kumarasiri";
+  const title = profile?.title || "Software Engineer";
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 pt-14"
+      className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 pt-14 overflow-hidden"
     >
-      <MatrixRain />
+      {/* Background decorations */}
+      <FloatingShape color="indigo" size="lg" className="top-20 -left-48 animate-float opacity-40" />
+      <FloatingShape color="violet" size="md" className="bottom-20 -right-32 animate-float-delayed opacity-30" />
+      <FloatingShape color="cyan" size="sm" className="top-1/3 right-1/4 animate-float opacity-20" />
 
-      <div className="max-w-3xl w-full relative z-10">
+      <div className="max-w-3xl w-full relative z-10 text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
+          className="space-y-6"
         >
-          <TerminalWindow title="vidath@portfolio: ~ — bash">
-            <TypingAnimation
-              lines={profile.terminalLines}
-              typingSpeed={40}
-              pauseBetweenLines={800}
-            />
-          </TerminalWindow>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="text-sm font-medium text-indigo-500 dark:text-indigo-400 tracking-wide uppercase"
+          >
+            Hello, I&apos;m
+          </motion.p>
+
+          <GradientText as="h1" className="text-5xl md:text-7xl font-bold font-heading">
+            {name}
+          </GradientText>
+
+          <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-400 font-medium">
+            {title}
+          </p>
+
+          {profile?.bio && (
+            <p className="text-slate-500 dark:text-slate-500 max-w-lg mx-auto leading-relaxed">
+              {profile.bio}
+            </p>
+          )}
         </motion.div>
 
         {/* Action buttons */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 0.5 }}
-          className="flex flex-wrap gap-3 mt-6 justify-center sm:justify-start"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.5 }}
+          className="flex flex-wrap gap-3 mt-10 justify-center"
         >
-          <a
-            href={profile.social.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-border-green bg-terminal-bg text-sm font-mono text-comment-gray hover:text-matrix-green hover:border-matrix-green/50 transition-all"
-          >
-            <FiGithub size={16} />
-            <span>github</span>
-          </a>
-          <a
-            href={profile.social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-border-green bg-terminal-bg text-sm font-mono text-comment-gray hover:text-accent-cyan hover:border-accent-cyan/50 transition-all"
-          >
-            <FiLinkedin size={16} />
-            <span>linkedin</span>
-          </a>
-          <a
-            href={profile.resumeUrl}
-            download
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-matrix-green/30 bg-matrix-green/10 text-sm font-mono text-matrix-green hover:bg-matrix-green/20 transition-all"
-          >
-            <FiDownload size={16} />
-            <span>resume.pdf</span>
-          </a>
+          {profile?.githubUrl && (
+            <Button variant="secondary" href={profile.githubUrl}>
+              <FiGithub size={16} />
+              GitHub
+            </Button>
+          )}
+          {profile?.linkedinUrl && (
+            <Button variant="secondary" href={profile.linkedinUrl}>
+              <FiLinkedin size={16} />
+              LinkedIn
+            </Button>
+          )}
+          {profile?.resumeUrl && (
+            <Button variant="primary" href={profile.resumeUrl}>
+              <FiDownload size={16} />
+              Download Resume
+            </Button>
+          )}
         </motion.div>
       </div>
     </section>

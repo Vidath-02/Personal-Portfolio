@@ -1,15 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { testimonials } from "@/data/testimonials";
+import type { Testimonial } from "@/types";
 import SectionHeading from "@/components/ui/SectionHeading";
-import TerminalWindow from "@/components/ui/TerminalWindow";
+import GlassCard from "@/components/ui/GlassCard";
+import { FiMessageCircle } from "react-icons/fi";
 
-export default function Testimonials() {
+interface TestimonialsProps {
+  testimonials: Testimonial[];
+}
+
+export default function Testimonials({ testimonials }: TestimonialsProps) {
+  if (!testimonials.length) return null;
+
   return (
     <section id="testimonials" className="py-20 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
-        <SectionHeading title="Testimonials" command="cat reviews.txt" />
+        <SectionHeading
+          title="Testimonials"
+          subtitle="What people say about working with me."
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {testimonials.map((testimonial, index) => (
@@ -20,22 +30,22 @@ export default function Testimonials() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
             >
-              <TerminalWindow title={`~/reviews/${testimonial.name.toLowerCase().replace(/\s+/g, "-")}`}>
-                <div className="space-y-3">
-                  <p className="text-matrix-green-muted text-sm leading-relaxed italic">
-                    <span className="text-matrix-green">&gt; </span>
+              <GlassCard className="h-full flex flex-col">
+                <div className="flex-1 space-y-4">
+                  <FiMessageCircle className="text-indigo-500" size={24} />
+                  <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed italic">
                     &ldquo;{testimonial.content}&rdquo;
                   </p>
-                  <div className="border-t border-border-green pt-3">
-                    <p className="text-accent-cyan text-sm font-bold">
-                      {testimonial.name}
-                    </p>
-                    <p className="text-comment-gray text-xs">
-                      {testimonial.role} @ {testimonial.company}
-                    </p>
-                  </div>
                 </div>
-              </TerminalWindow>
+                <div className="border-t border-slate-200/50 dark:border-slate-700/30 pt-4 mt-4">
+                  <p className="text-slate-900 dark:text-white font-semibold text-sm">
+                    {testimonial.name}
+                  </p>
+                  <p className="text-slate-500 dark:text-slate-400 text-xs">
+                    {testimonial.role} at {testimonial.company}
+                  </p>
+                </div>
+              </GlassCard>
             </motion.div>
           ))}
         </div>
