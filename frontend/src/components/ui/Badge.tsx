@@ -7,7 +7,7 @@ interface BadgeProps {
 
 export default function Badge({ children, className }: BadgeProps) {
   return (
-    <span className={cn("text-xs px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 font-medium", className)}>
+    <span className={cn("text-xs px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 font-medium", className)}>
       {children}
     </span>
   );
