@@ -5,19 +5,21 @@ import { useEffect, useState } from "react";
 import { FiSun, FiMoon } from "react-icons/fi";
 
 export default function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
   if (!mounted) return <div className="w-9 h-9" />;
 
+  const isDark = resolvedTheme === "dark";
+
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="p-2 rounded-xl bg-white/10 dark:bg-slate-800/50 border border-white/20 dark:border-slate-700/30 text-slate-600 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 transition-all"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className="p-2 rounded-lg bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20 transition-all duration-300"
       aria-label="Toggle theme"
     >
-      {theme === "dark" ? <FiSun size={18} /> : <FiMoon size={18} />}
+      {isDark ? <FiSun size={16} /> : <FiMoon size={16} />}
     </button>
   );
 }
