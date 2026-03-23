@@ -2,9 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { Profile } from "@/types";
-import GradientText from "@/components/ui/GradientText";
 import Button from "@/components/ui/Button";
-import FloatingShape from "@/components/ui/FloatingShape";
 import { FiDownload, FiFileText } from "react-icons/fi";
 
 interface ResumeProps {
@@ -15,34 +13,30 @@ export default function Resume({ profile }: ResumeProps) {
   if (!profile?.resumeUrl) return null;
 
   return (
-    <section id="resume" className="py-20 px-4 sm:px-6 relative overflow-hidden">
-      <FloatingShape color="violet" size="md" className="-left-32 top-0 opacity-20" />
-      <FloatingShape color="cyan" size="sm" className="-right-16 bottom-0 opacity-20" />
-
+    <section id="resume" className="py-24 px-4 sm:px-6 relative overflow-hidden">
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="space-y-6"
+          className="glass bg-white/60 dark:bg-dark-card/80 border border-primary/20 rounded-2xl p-12 glow"
         >
-          <GradientText as="h2" className="text-3xl md:text-4xl font-bold font-heading">
-            Download Resume
-          </GradientText>
+          <h2 className="text-3xl md:text-4xl font-bold font-heading text-slate-900 dark:text-white mb-4">
+            Download Resume<span className="text-primary">.</span>
+          </h2>
 
-          <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-            Get a comprehensive overview of my experience, skills, and
-            qualifications.
+          <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-8">
+            Get a comprehensive overview of my experience, skills, and qualifications.
           </p>
 
-          <div className="flex items-center justify-center gap-4 pt-2">
-            <Button variant="primary" href={profile.resumeUrl}>
+          <div className="flex items-center justify-center gap-4">
+            <Button variant="primary" href={profile.resumeUrl} size="lg">
               <FiDownload size={18} />
               Download PDF
             </Button>
 
-            <Button variant="secondary" href={profile.resumeUrl}>
+            <Button variant="secondary" href={profile.resumeUrl} size="lg">
               <FiFileText size={18} />
               View Online
             </Button>

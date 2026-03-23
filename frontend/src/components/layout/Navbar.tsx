@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { FiMenu, FiX } from "react-icons/fi";
 import ThemeToggle from "./ThemeToggle";
-import GradientText from "@/components/ui/GradientText";
 
 const navItems = [
   { label: "Home", href: "#hero" },
@@ -26,7 +25,6 @@ export default function Navbar() {
   const handleScroll = useCallback(() => {
     setScrolled(window.scrollY > 50);
 
-    // Determine active section based on scroll position
     const sections = navItems.map((item) => item.href.slice(1));
     let current = "#hero";
     for (const id of sections) {
@@ -59,18 +57,16 @@ export default function Navbar() {
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
         scrolled
-          ? "glass bg-white/70 dark:bg-slate-950/70 border-b border-white/20 dark:border-slate-700/30 shadow-lg shadow-indigo-500/5"
+          ? "glass bg-white/80 dark:bg-dark/90 border-b border-primary/10 shadow-lg shadow-primary/5"
           : "bg-transparent"
       )}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
-          <a href="#hero" onClick={(e) => handleNavClick(e, "#hero")}>
-            <GradientText className="text-xl font-bold font-heading">
-              Vidath
-            </GradientText>
+          <a href="#hero" onClick={(e) => handleNavClick(e, "#hero")} className="text-xl font-bold font-heading text-primary text-glow">
+            Vidath<span className="text-slate-900 dark:text-white">.</span>
           </a>
 
           <div className="hidden md:flex items-center gap-1">
@@ -80,16 +76,23 @@ export default function Navbar() {
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
                 className={cn(
-                  "px-3 py-2 text-sm rounded-lg transition-all duration-200",
+                  "px-3 py-2 text-sm rounded-lg transition-all duration-300 relative",
                   activeSection === item.href
-                    ? "text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 font-medium"
-                    : "text-slate-600 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 hover:bg-indigo-500/5"
+                    ? "text-primary"
+                    : "text-slate-600 dark:text-slate-400 hover:text-primary"
                 )}
               >
                 {item.label}
+                {activeSection === item.href && (
+                  <motion.div
+                    layoutId="activeNav"
+                    className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
               </a>
             ))}
-            <div className="ml-2">
+            <div className="ml-3">
               <ThemeToggle />
             </div>
           </div>
@@ -98,7 +101,7 @@ export default function Navbar() {
             <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-slate-600 dark:text-slate-400"
+              className="p-2 text-slate-400 hover:text-primary transition-colors"
               aria-label="Toggle menu"
             >
               {isOpen ? <FiX size={20} /> : <FiMenu size={20} />}
@@ -113,7 +116,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass bg-white/80 dark:bg-slate-950/80 border-b border-white/20 dark:border-slate-700/30 overflow-hidden"
+            className="md:hidden glass bg-white/95 dark:bg-dark/95 border-b border-primary/10 overflow-hidden"
           >
             <div className="px-4 py-3 space-y-1">
               {navItems.map((item) => (
@@ -122,10 +125,10 @@ export default function Navbar() {
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
                   className={cn(
-                    "block px-3 py-2 text-sm rounded-lg transition-all",
+                    "block px-4 py-2.5 text-sm rounded-lg transition-all",
                     activeSection === item.href
-                      ? "text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 font-medium"
-                      : "text-slate-600 dark:text-slate-400 hover:text-indigo-500 hover:bg-indigo-500/5"
+                      ? "text-primary bg-primary/10"
+                      : "text-slate-400 hover:text-primary hover:bg-primary/5"
                   )}
                 >
                   {item.label}

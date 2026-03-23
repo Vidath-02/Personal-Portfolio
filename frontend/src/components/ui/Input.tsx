@@ -16,7 +16,7 @@ export function Input({ label, className, ...props }: InputProps) {
       </label>
       <input
         className={cn(
-          "w-full px-4 py-2.5 rounded-xl bg-white/50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 transition-all",
+          "w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-dark-card/80 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all",
           className
         )}
         {...props}
@@ -33,7 +33,7 @@ export function Textarea({ label, className, ...props }: TextareaProps) {
       </label>
       <textarea
         className={cn(
-          "w-full px-4 py-2.5 rounded-xl bg-white/50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 transition-all resize-none",
+          "w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-dark-card/80 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all resize-none",
           className
         )}
         {...props}

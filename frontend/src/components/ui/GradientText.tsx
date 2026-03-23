@@ -8,7 +8,7 @@ interface GradientTextProps {
 
 export default function GradientText({ children, className, as: Tag = "span" }: GradientTextProps) {
   return (
-    <Tag className={cn("bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 bg-clip-text text-transparent", className)}>
+    <Tag className={cn("text-primary text-glow", className)}>
       {children}
     </Tag>
   );

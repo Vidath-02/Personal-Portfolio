@@ -19,20 +19,21 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "Vidath Kumarasiri | Software Engineer",
   description:
-    "Portfolio of Vidath Kumarasiri — Software Engineer from Sri Lanka specializing in GoLang, Spring Boot, React, and IoT systems.",
+    "Portfolio of Vidath Kumarasiri — Software Engineer & Automation Engineer from Sri Lanka.",
   keywords: [
     "software engineer",
+    "automation engineer",
     "portfolio",
     "Vidath Kumarasiri",
     "GoLang",
-    "React",
-    "Spring Boot",
+    "Katalon",
+    "Jenkins",
   ],
   authors: [{ name: "Vidath Kumarasiri" }],
   openGraph: {
     title: "Vidath Kumarasiri | Software Engineer",
     description:
-      "Software Engineer from Sri Lanka specializing in GoLang, Spring Boot, React, and IoT systems.",
+      "Software Engineer & Automation Engineer from Sri Lanka.",
     type: "website",
   },
   robots: { index: true, follow: true },
@@ -46,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${poppins.variable} antialiased font-sans bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100`}
+        className={`${inter.variable} ${poppins.variable} antialiased font-sans bg-slate-50 text-slate-900 dark:bg-dark dark:text-slate-100`}
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           {children}

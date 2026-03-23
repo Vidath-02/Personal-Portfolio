@@ -21,7 +21,7 @@ export default function ScrollToTop() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-50 p-3 rounded-xl glass bg-white/50 dark:bg-slate-800/50 border border-white/20 dark:border-slate-700/30 text-indigo-500 hover:text-indigo-600 shadow-lg transition-colors"
+          className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-primary/10 border border-primary/30 text-primary hover:bg-primary/20 shadow-lg shadow-primary/10 transition-all hover:scale-110"
           aria-label="Scroll to top"
         >
           <FiArrowUp size={18} />

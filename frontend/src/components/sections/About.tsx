@@ -3,79 +3,92 @@
 import { motion } from "framer-motion";
 import type { Profile } from "@/types";
 import SectionHeading from "@/components/ui/SectionHeading";
-import GlassCard from "@/components/ui/GlassCard";
-import { FiMapPin, FiMail, FiUser } from "react-icons/fi";
+import { FiMapPin, FiMail, FiUser, FiPhone } from "react-icons/fi";
 
 interface AboutProps {
   profile: Profile | null;
 }
 
+const stats = [
+  { label: "Companies", value: "2+" },
+  { label: "Projects", value: "5+" },
+  { label: "Technologies", value: "15+" },
+];
+
 export default function About({ profile }: AboutProps) {
   if (!profile) return null;
 
+  const infoItems = [
+    { icon: <FiUser size={18} />, label: "Name", value: profile.name },
+    { icon: <FiMapPin size={18} />, label: "Location", value: profile.location },
+    { icon: <FiMail size={18} />, label: "Email", value: profile.email },
+    { icon: <FiPhone size={18} />, label: "Phone", value: profile.phone },
+  ].filter(item => item.value);
+
   return (
-    <section id="about" className="py-20 px-4 sm:px-6">
-      <div className="max-w-4xl mx-auto">
-        <SectionHeading title="About Me" subtitle="Get to know me a little better." />
+    <section id="about" className="py-24 px-4 sm:px-6 relative">
+      <div className="max-w-6xl mx-auto">
+        <SectionHeading title="About Me" subtitle="Get to know me a little better" />
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
-          <GlassCard>
-            <div className="space-y-6">
-              {profile.bio && (
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {profile.bio}
-                </p>
-              )}
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
+          {/* Left: Bio */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-3 space-y-6"
+          >
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              {profile.bio}
+            </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-200/50 dark:border-slate-700/30">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500">
-                    <FiUser size={18} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-500 dark:text-slate-500">Name</p>
-                    <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                      {profile.name}
-                    </p>
-                  </div>
-                </div>
-
-                {profile.location && (
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center text-violet-500">
-                      <FiMapPin size={18} />
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-500">Location</p>
-                      <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                        {profile.location}
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {profile.email && (
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-500">
-                      <FiMail size={18} />
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-500">Email</p>
-                      <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                        {profile.email}
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-4 pt-4">
+              {stats.map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="text-center p-4 rounded-xl bg-white/60 dark:bg-dark-card/80 border border-slate-200 dark:border-white/10"
+                >
+                  <div className="text-2xl font-bold text-primary font-mono">{stat.value}</div>
+                  <div className="text-xs text-slate-400 mt-1">{stat.label}</div>
+                </motion.div>
+              ))}
             </div>
-          </GlassCard>
-        </motion.div>
+          </motion.div>
+
+          {/* Right: Info cards */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-2 space-y-3"
+          >
+            {infoItems.map((item, i) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="flex items-center gap-4 p-4 rounded-xl bg-white/60 dark:bg-dark-card/80 border border-slate-200 dark:border-white/10 border-glow transition-all duration-300"
+              >
+                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                  {item.icon}
+                </div>
+                <div>
+                  <p className="text-xs text-slate-500">{item.label}</p>
+                  <p className="text-sm font-medium text-slate-900 dark:text-white">{item.value}</p>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

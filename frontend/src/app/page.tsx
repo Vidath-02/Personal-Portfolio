@@ -10,6 +10,7 @@ import Testimonials from "@/components/sections/Testimonials";
 import Certificates from "@/components/sections/Certificates";
 import Resume from "@/components/sections/Resume";
 import Contact from "@/components/sections/Contact";
+import { ParticleField } from "@/components/ui/FloatingShape";
 import {
   fetchProfile,
   fetchProjects,
@@ -30,8 +31,9 @@ export default async function Home() {
 
   return (
     <>
+      <ParticleField />
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <Hero profile={profile} />
         <About profile={profile} />
         <Experience data={experienceData} />
