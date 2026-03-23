@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
-import GlassCard from "@/components/ui/GlassCard";
 import { FiAward } from "react-icons/fi";
 
 const certificates = [
@@ -18,11 +17,11 @@ const certificates = [
 
 export default function Certificates() {
   return (
-    <section id="certificates" className="py-20 px-4 sm:px-6">
+    <section id="certificates" className="py-24 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
         <SectionHeading
           title="Certificates"
-          subtitle="Professional certifications and courses."
+          subtitle="Professional certifications and courses"
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -33,20 +32,21 @@ export default function Certificates() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
+              className="group"
             >
-              <GlassCard className="h-full flex items-start gap-4">
-                <div className="w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 flex items-center justify-center text-indigo-500">
+              <div className="h-full glass bg-white/60 dark:bg-dark-card/80 border border-slate-200 dark:border-white/10 rounded-2xl p-6 flex items-start gap-4 border-glow transition-all duration-500 hover:-translate-y-1">
+                <div className="w-12 h-12 shrink-0 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
                   <FiAward size={22} />
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-white leading-snug">
                     {cert.title}
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  <p className="text-xs text-primary/60 mt-1">
                     {cert.issuer}
                   </p>
                 </div>
-              </GlassCard>
+              </div>
             </motion.div>
           ))}
         </div>

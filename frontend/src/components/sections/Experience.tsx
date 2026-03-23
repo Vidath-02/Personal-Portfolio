@@ -26,17 +26,18 @@ export default function Experience({ data }: ExperienceProps) {
   if (!experience.length && !education.length) return null;
 
   return (
-    <section id="experience" className="py-20 px-4 sm:px-6">
+    <section id="experience" className="py-24 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
         <SectionHeading
           title="Experience"
-          subtitle="My professional journey and education."
+          subtitle="My professional journey and education"
         />
 
         {/* Work Experience */}
         {experience.length > 0 && (
           <div className="mb-16">
-            <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-8">
+            <h3 className="text-lg font-semibold text-primary font-heading mb-8 flex items-center gap-3">
+              <span className="h-px w-8 bg-primary/50" />
               Work Experience
             </h3>
             <div>
@@ -58,7 +59,8 @@ export default function Experience({ data }: ExperienceProps) {
         {/* Education */}
         {education.length > 0 && (
           <div>
-            <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-8">
+            <h3 className="text-lg font-semibold text-primary font-heading mb-8 flex items-center gap-3">
+              <span className="h-px w-8 bg-primary/50" />
               Education
             </h3>
             <div>

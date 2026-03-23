@@ -16,7 +16,6 @@ export default function Projects({ projects }: ProjectsProps) {
 
   if (!projects.length) return null;
 
-  // Derive unique categories from the data
   const categories = [
     "all",
     ...Array.from(new Set(projects.map((p) => p.category).filter(Boolean))),
@@ -28,25 +27,25 @@ export default function Projects({ projects }: ProjectsProps) {
       : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6">
+    <section id="projects" className="py-24 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         <SectionHeading
           title="Projects"
-          subtitle="A selection of things I've built."
+          subtitle="A selection of things I've built"
         />
 
         {/* Filter tabs */}
         {categories.length > 2 && (
-          <div className="flex gap-2 mb-10 justify-center flex-wrap">
+          <div className="flex gap-2 mb-12 justify-center flex-wrap">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
                 className={cn(
-                  "px-4 py-2 text-sm rounded-xl font-medium transition-all duration-300",
+                  "px-5 py-2 text-sm rounded-full font-medium transition-all duration-300 border",
                   filter === cat
-                    ? "bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-lg shadow-indigo-500/25"
-                    : "glass bg-white/10 dark:bg-slate-800/50 border border-white/20 dark:border-slate-700/30 text-slate-600 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400"
+                    ? "bg-primary text-navy border-primary shadow-lg shadow-primary/25"
+                    : "border-primary/20 text-slate-400 hover:text-primary hover:border-primary/50"
                 )}
               >
                 {cat.charAt(0).toUpperCase() + cat.slice(1)}
